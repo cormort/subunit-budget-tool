@@ -405,7 +405,8 @@
                     if (Math.sign(current_surplus) * Math.sign(last_surplus) < 0 && current_surplus !== 0 && last_surplus !== 0) { 
                         text += `與上年度預算數${lastStatus}${formatDetailed(Math.abs(last_surplus))}比較，由${lastStatus}轉為${curStatus}。`;
                     } else { 
-                        const finalDir = diff_surplus >= 0 ? "增加" : "減少"; 
+                        // 比較金額大小而非帶號差額：短絀縮小是「減少」、擴大是「增加」
+                        const finalDir = Math.abs(current_surplus) >= Math.abs(last_surplus) ? "增加" : "減少";
                         const lastAmountText = (curStatus === lastStatus) ? formatDetailed(Math.abs(last_surplus)) : `${lastStatus}${formatDetailed(Math.abs(last_surplus))}`;
                         text += `較上年度預算數${lastAmountText}，計${finalDir}${formatDetailed(Math.abs(diff_surplus))}，約${diff_pct_surplus}％。`;
                     }
