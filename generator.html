@@ -165,7 +165,7 @@
             if (!file || file.type !== 'application/pdf') return;
             try {
                 const typedarray = new Uint8Array(await file.arrayBuffer());
-                const pdfDoc = await pdfjsLib.getDocument({data:typedarray,cMapUrl:'assets/vendor/cmaps/',cMapPacked:true,standardFontDataUrl:'assets/vendor/standard_fonts/'}).promise;
+                const pdfDoc = await pdfjsLib.getDocument({data:typedarray,cMapUrl:'assets/vendor/cmaps/',cMapPacked:true,standardFontDataUrl:'assets/vendor/standard_fonts/',isEvalSupported:false}).promise;
                 const page = await pdfDoc.getPage(1);
                 const textContent = await page.getTextContent();
                 const text = textContent.items.map(item => item.str).join('');
@@ -293,7 +293,7 @@
         
         async function parsePdfToRawData(file, parserFunc) {
             const typedarray = new Uint8Array(await file.arrayBuffer());
-            const pdfDoc = await pdfjsLib.getDocument({data:typedarray,cMapUrl:'assets/vendor/cmaps/',cMapPacked:true,standardFontDataUrl:'assets/vendor/standard_fonts/'}).promise;
+            const pdfDoc = await pdfjsLib.getDocument({data:typedarray,cMapUrl:'assets/vendor/cmaps/',cMapPacked:true,standardFontDataUrl:'assets/vendor/standard_fonts/',isEvalSupported:false}).promise;
             const allItems = [];
             for (let pageNo = 1; pageNo <= pdfDoc.numPages; pageNo++) {
                 statusMessage.textContent = `正在解析 ${file.name}：第 ${pageNo} / ${pdfDoc.numPages} 頁`;
